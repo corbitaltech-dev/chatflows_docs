@@ -54,6 +54,45 @@ By default, ChatFlows sends a confirmation message when someone unsubscribes or 
 - **Unsubscribe confirmation** — The message sent when a customer unsubscribes.
 - **Resubscribe confirmation** — The message sent when a customer subscribes again.
 
+## Opt a customer out yourself
+
+Not everyone unsubscribes with a keyword. A customer might write "please stop sending me offers" in a normal message, or ask on the phone. You can opt them out by hand, and opt them back in later if they change their mind.
+
+{/* Screenshot suggestion: the Customers table with the Opt-out column, one switch turned on and its tooltip showing. */}
+
+<Steps>
+<Step title="Open Customers">
+  Click **Customers** in the sidebar menu and find the customer. Search by name, phone number or email if your list is long.
+</Step>
+
+<Step title="Use the Opt-out switch">
+  In the **Opt-out** column, turn the switch on. You'll see **Contact Opted Out**, and marketing to that customer stops straight away.
+</Step>
+</Steps>
+
+To opt them back in, turn the same switch off. You'll see **Contact Opted In**. Hover over a switch to check its state: it reads **Opted out of marketing — click to opt back in** or **Subscribed to marketing — click to opt out**.
+
+A few things to know:
+
+- **The customer isn't told.** Changing the switch doesn't send them a message, even when **Send a confirmation** is on. That reply only goes out when the customer uses a keyword themselves.
+- **It covers your whole workspace**, the same as a keyword. One switch stops marketing from all your WhatsApp numbers and Messenger.
+- **Only team members who can edit customers can change it.** For everyone else the switch is greyed out. See [Roles & Permissions](/core-setup/roles-and-permissions).
+- **The change is recorded** in your [Activity Log](/reporting/activity-logs), with the name of the team member who made it.
+
+## See who has opted out
+
+Click a customer's name on the **Customers** page to open their details panel. If they've opted out, an **Opted out** badge sits next to their name. Hover over it to see how it happened:
+
+- **Customer reply** — they sent one of your unsubscribe words.
+- **Set manually** — a team member used the **Opt-out** switch.
+- **WhatsApp preference** — they turned off marketing messages from your business inside WhatsApp itself.
+
+{/* Screenshot suggestion: the contact details panel with the amber "Opted out" badge and its hover text, for example "Opted out of marketing — Set manually". */}
+
+The **Opted-in** badge you may see next to each channel in the same panel is a different thing. It belongs to the link between the customer and that number, and it doesn't override an opt-out. The **Opted out** badge is the one that decides whether marketing is sent.
+
+To list everyone who has opted out, use [Advanced filters](/contacts/managing-contacts#advanced-filters) on the **Customers** page with the rule **Marketing opt-out** **is** **Yes**.
+
 ## What's next
 
 <CardGroup cols={2}>

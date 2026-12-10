@@ -66,7 +66,7 @@ When it doesn't know the answer, or a customer asks for a person, it hands the c
   <Step title="Teach it on the Knowledge tab" icon="book-open">
     Open the **Knowledge** tab and add what the assistant should know. You can add three kinds of source:
 
-    - **Document**: upload a PDF, DOC, DOCX, TXT, MD or CSV file, up to 25 MB each.
+    - **Document**: upload a PDF, DOC, DOCX, TXT or MD file, up to 25 MB each. Spreadsheets in CSV format are not accepted, so save them as a PDF or text file first.
     - **Website**: enter a web address and click **Crawl website**. The assistant reads that page and the pages it links to on the same site.
       - Set **Max pages** to read up to 100 pages.
       - If your site changes often, set **Re-crawl every** so it reads the pages again after a number of days.
@@ -157,15 +157,50 @@ Then choose a **Mode**:
 
 ![A flow with a Start Trigger set to Exact match: hi, connected to an AI Assistant step that says Hands over the conversation](/automation/img/ai-assistant/flow-step.png)
 
-## Stop the assistant in a chat
+## When the assistant stops replying
 
-You can take over a chat from the assistant at any time, even if the customer didn't ask for a person:
+In **Hand over the conversation** mode, the assistant answers each new message in the chat until something stops it. You can stop it yourself, it can hand the chat to your team, or it can pause on its own.
+
+Each time it stops, it leaves a short note in the chat saying why, so whoever picks up the chat knows what happened. Only your team sees these notes. The customer never does.
+
+### Take a chat back from the assistant
+
+You can take over a chat at any time, even if the customer didn't ask for a person:
 
 1. Open the chat in your **Inbox**.
-2. Click the AI icon at the top. It only shows while the assistant is answering that chat.
-3. The assistant stops replying to that customer straight away, and the icon disappears.
+2. Click **Stop AI for this chat**, the red robot icon with a line through it at the top of the chat. When the chat area is narrow, you'll find it in the **...** menu at the top instead. It only shows while the assistant is answering that chat.
+3. You see **AI stopped**, and the icon disappears. The assistant doesn't reply to that customer again until it's turned back on.
 
-If the customer starts the automation again later, the assistant comes back on its own.
+If you see **Could not stop AI**, click the icon again.
+
+### When it pauses on its own
+
+The assistant also steps back by itself when:
+
+- **A team member replies.** As soon as someone sends a message from the Inbox, the assistant leaves the chat to them, so the customer doesn't get answers from both.
+- **The time to reply has run out.** On WhatsApp, you can write back freely for 24 hours after the customer's last message. After that, only templates can be sent, and the assistant never sends templates, so it leaves the chat to your team.
+- **Your AI credits run out.** It pauses in the middle of the chat and leaves a note, so the customer isn't left waiting without anyone knowing. See [Plan and billing](/billing/plan-and-billing).
+- **A message arrives while you're closed**, and **Respect business hours** is set to **Stay silent**.
+- **Something goes wrong** and it can't write a reply.
+
+It also hands the chat over for the reasons you chose under [Handing over to a human](#handing-over-to-a-human): a handoff keyword, low confidence, too many unanswered questions, or a message outside business hours when you picked **Hand off to a human**.
+
+<Note>
+  The 24-hour limit is a WhatsApp rule, not a ChatFlows one. Meta explains it on its [pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing).
+</Note>
+
+### Turn the assistant back on in a chat
+
+There's no switch in the Inbox to turn the assistant back on. It comes back when an automation with the **AI Assistant** step in **Hand over the conversation** mode runs in that chat again:
+
+- **The customer starts the automation again**, for example by sending "hi". The assistant answers that message straight away.
+- **You start it yourself** with **Run a flow** under the reply box in the Inbox. The assistant answers the customer's next message.
+
+### How it handles each message
+
+- **It waits for the customer to finish.** Many people send one question as several short messages. The assistant waits a few seconds, and if more messages arrive, it sends one reply after the last one instead of one reply to each.
+- **It checks for handoff keywords first.** If a message contains one of your **Handoff keywords**, the chat goes to your team straight away, without the assistant writing an answer.
+- **Your automations come first.** If a message starts one of your automations, the automation answers it and the assistant stays quiet for that message.
 
 ## Common questions
 
@@ -176,6 +211,10 @@ If the customer starts the automation again later, the assistant comes back on i
 
   <Accordion title="Can a customer ask to talk to a person?">
     Yes. Add words like HUMAN or AGENT to **Handoff keywords**, and mention them in your **Reply footer** so customers know. The assistant hands over as soon as a customer sends one.
+  </Accordion>
+
+  <Accordion title="Why did the assistant stop replying to a customer?">
+    Look for the note it left in the chat. It says why the assistant stopped, such as a team member replying, the 24 hours to reply running out, or a handoff keyword. See [When the assistant stops replying](#when-the-assistant-stops-replying).
   </Accordion>
 
   <Accordion title="Does it reply when my shop is closed?">

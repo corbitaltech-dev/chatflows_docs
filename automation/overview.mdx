@@ -89,8 +89,28 @@ The **All Automations** table lists every flow, with tabs to show **All**, **Dra
 - **Delete** — click the menu icon and click **Delete**. This cannot be undone.
 
 <Note>
-If an incoming message matches the trigger conditions of more than one active flow, all of them run and reply in the chat — not just one.
+When a message matches more than one active flow, ChatFlows picks by how closely each one matched:
+
+1. **On exact match** wins over everything else.
+2. Then **When message contains**.
+3. Then **First message from lead/customer**.
+4. **No keyword matches (fallback)** runs only when nothing above it matched.
+
+Every flow at the closest level runs and replies, so two flows on the same keyword both reply. Flows at lower levels stay quiet. If the customer is already partway through a flow that is waiting for their answer, the message goes to that flow first and no new flow starts.
 </Note>
+
+## When a customer is partway through a flow
+
+When a flow sends buttons, a list or a question, or reaches a **Wait for Reply** step, it waits for the customer's answer. Their next message goes to that flow before any keyword is checked.
+
+- **They type instead of tapping.** If a flow is waiting for a button or list choice and the customer types something else, ChatFlows stops waiting and treats the message as a new one, so your keyword and fallback flows can answer it. On a [**Button Message**](/automation/flow-steps/basic#button-message), typing a button's exact wording counts as tapping it.
+- **They answer a question.** On an [Ask step](/automation/flow-steps/ask#how-every-ask-step-works), their message is checked as the answer, so a keyword such as **menu** doesn't start another flow. An answer in the wrong format gets your **Validation Error Message** and the question again, up to the **Number of Attempts** you set.
+- **They don't answer.** Buttons, lists and Ask steps wait as long as it takes. Only [**Wait for Reply**](/automation/flow-steps/advanced#wait-for-reply) can move on by itself, when you set **If there is no reply within**.
+
+### Taps on older messages
+
+- **A button or list from a flow that has finished.** ChatFlows runs the path for that option again from the tap, and keeps the answers the customer gave earlier in the flow. If you have switched that flow off, the tap is treated as an ordinary message.
+- **A template button from a Shopify automation.** A tap on a quick-reply button, such as **Confirm order**, goes back to the automation that sent that message, for that order. A customer with two cash-on-delivery orders waiting confirms the one they tapped on. Only the first tap on each message counts. A second tap, or a tap after that automation has finished, is ignored. See [COD orders](/shopify/cod-orders).
 
 ## Common questions
 
@@ -106,7 +126,7 @@ If an incoming message matches the trigger conditions of more than one active fl
   </Accordion>
 
   <Accordion title="Can one customer message start more than one automation?">
-    Yes. When two active automations match a message in the same way, for example both on the same keyword, ChatFlows runs both and both reply in the chat.
+    Yes. When two active automations match a message in the same way, for example both on the same keyword, ChatFlows runs both and both reply in the chat. A flow that matched less closely, such as your fallback flow, stays quiet.
     Switch off any flow you don't want running.
   </Accordion>
 

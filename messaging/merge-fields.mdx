@@ -49,6 +49,14 @@ In any text box that supports merge fields, type `@`. A list opens — pick a fi
 
 [Automation flows](/automation/flow-builder) add their own fields to the picker. A flow can use answers the customer gave earlier in the chat.
 
+## Fields from an uploaded file
+
+When a [campaign is sent to a spreadsheet](/messaging/campaigns#send-to-a-list-from-a-spreadsheet), each column in your file becomes a merge field. In the `@` list each one appears with your column's own name. Hover its **i** icon and it reads **Column from the uploaded file**. The phone number column isn't offered, since it's where the message goes.
+
+The token is built from the column name: lower case, with spaces and symbols turned into underscores. A column called *First Name* becomes `{{csv.first_name}}`, and *Order #* becomes `{{csv.order}}`. Each person gets the value from their own row.
+
+In these campaigns, the file's columns are the only merge fields you can use. The people in the file aren't saved customers, so there's no contact or Shopify order data to fill other fields. If the message still has one, such as `{{contact.first_name}}`, ChatFlows won't save the campaign until you replace it with a column from the file.
+
 <Warning>
   If a contact doesn't have a value for a merge field, that part stays blank. The message is still sent. You cannot set a default value.
 </Warning>

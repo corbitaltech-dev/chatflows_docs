@@ -15,3 +15,7 @@ ChatFlows Landing Page Audit.md
 
 # OG image generator (fonts, logo, script): repo tooling, not docs content
 scripts/
+
+# Internal research notes and reports — never publish
+research_notes/
+reports/

@@ -1,80 +1,52 @@
 ---
 title: "Dashboard and usage"
 sidebarTitle: "Dashboard & Feature Usage"
-description: "See your store's orders and recovered carts, how much you've used, and how your messaging is doing — all on one page."
+description: "See how your Shopify store is doing and how much of each feature you've used, on the first page you open in ChatFlows."
 icon: "gauge"
-keywords: ["ChatFlows", "dashboard", "feature usage", "charts", "usage limits", "plan usage", "Shopify", "orders", "cart recovery"]
+keywords: ["ChatFlows", "dashboard", "feature usage", "usage limits", "plan usage", "Shopify", "orders", "cart recovery"]
 "og:image": "https://docs.chatflows.io/images/og/reporting/dashboard-and-usage.png"
 "og:image:alt": "ChatFlows help docs: Dashboard and usage"
 "twitter:image": "https://docs.chatflows.io/images/og/reporting/dashboard-and-usage.png"
 "twitter:image:alt": "ChatFlows help docs: Dashboard and usage"
 ---
 
-The **Dashboard** gives you a quick overview of your workspace. Check your store's results, see how much you've used, track messaging performance, and see what's coming up — all from one place.
+The **Dashboard** is the first page you see when you open ChatFlows. It shows how your Shopify store is doing and how much of each feature you've used.
 
-## What you see first
+## At the top
 
-![The Usage and Limits panel with Tracked and Unlimited counts, a View all link, a Highest active usage note, and cards for Customers, AI Credits, WhatsApp Marketing Campaigns, Quick Replies, WhatsApp Forms, Team Agents and more, each with a used-of-limit figure](/reporting/img/dashboard/dashboard-greeting-usage-limits.png)
+Two buttons sit at the top of the Dashboard:
 
-At the top of the Dashboard, you'll see today's date and quick actions:
-
-- **Open Inbox** — go to the [Inbox](/messaging/live-chat).
-- **New Campaign** — start a [campaign](/messaging/campaigns).
-- **Refresh Data** — Update the dashboard with the latest data.
+- **Open Inbox** opens the [Inbox](/messaging/live-chat), where you reply to customers.
+- **Refresh data** (the circular arrow) reloads every number with the latest figures.
 
 ## Your Shopify store
 
-When your Shopify store is connected, the top of the Dashboard shows how your store is doing. You see your orders, revenue, abandoned and recovered carts, and the results of your Shopify automations.
+When your store is connected, most of the Dashboard is about the store: orders, revenue, abandoned and recovered carts, COD orders, and what your Shopify automations sent. Pick **Today**, the last 7, 14, 30 or 90 days, or **Last year** to change the period.
 
-See [Your Shopify dashboard](/shopify/shopify-dashboard) for what each number means.
+See [Your Shopify dashboard](/shopify/shopify-dashboard) for what each number means. If no store is connected yet, you see a prompt to connect one, and the usage table below.
 
 ## Usage & Limits
 
-This section shows how much you've used and your limits.
+The **Usage & Limits** table shows how much of each feature you've used. Its heading says how many features are tracked and how many are unlimited.
 
-At the top, you'll see how many features are tracked, how many are unlimited, and which tracked feature has the highest usage.
+Each row has the **Feature**, your **Usage** against the limit, a **Progress** bar, and the percentage **Used**. The bar turns amber at 75% and red at 90%, so you can see early when something is close to its limit. Unlimited features show no bar.
 
-Each card shows how much of a feature you've used, its limit, and the percentage used. Most cards also link to the related page.
+Some limits start again each billing month, like AI credits and campaigns. Others, like customers and team agents, count the total you have at any time.
 
-There are two types of limits:
+Click **View all** to see every limit on your [Plan and billing](/billing/plan-and-billing) page.
 
-- **Period quota** — Resets at the start of each billing cycle, such as AI tokens and campaigns.
-- **Plan limit** — Does not reset. It counts the total you're allowed, such as contacts and team members.
+## Where are the messaging charts?
 
-Click **View all** to see every limit on your [Billing](/billing/plan-and-billing) page.
-
-## Upcoming Campaigns
-
-This section shows the next five [campaigns](/messaging/campaigns) that are **scheduled or currently sending**. For each campaign, you can see its **name, current status, how many contacts will receive it**, and the **scheduled date and time.**
-
-## Analytics
-
-This section contains your workspace charts. Each chart has its own **date range filter**, which defaults to **Last 14 days**. You can change it to **Today, Last 7 days, Last 15 days, Last month, or Last year.**
-
-![Three Dashboard charts side by side: a Messages line chart plotting sent against received over the last 14 days, a Leads and Customers donut showing a converted percentage with customers, leads, and guests counts, and a New contacts by source donut showing WhatsApp](/reporting/img/dashboard/dashboard-messages-contacts-charts.png)
-
-- **Messages** — Compare the number of messages sent and received over time.
-- **Leads & Customers** — See how many new contacts became customers, leads, or guests, along with the percentage that converted into customers.
-- **New contacts by source** — See where your new contacts came from by source.
-
-![Two Dashboard panels: Channels listing a WhatsApp channel with inbound and outbound counts on a bar, and Sent messages by source listing Flows and Direct chat with counts and percentages](/reporting/img/dashboard/dashboard-channels-message-sources.png)
-
-- **Channels** — See number of incoming and outgoing messages for each connected [channel](/core-setup/channels/whatsapp).
-- **Sent messages by source** — See the source of your outgoing messages: [**Templates**](/messaging/whatsapp-templates), [**Flows**](/automation/overview) or [**Direct chat**](/messaging/live-chat).
-
-![Two Dashboard panels: Most-engaged chats listing top conversations by message count with a badge showing the count, and Waiting on reply listing chats where the contact spoke last with the message preview and how long ago it arrived](/reporting/img/dashboard/dashboard-engaged-unreplied-chats.png)
-
-- **Most-engaged chats** — Your five most active conversations.
-- **Waiting on reply** — Five contacts waiting for your response.
+Your message counts, Meta charges and template results are under **Reports**, not on the Dashboard. See [WhatsApp reports and Meta costs](/reporting/whatsapp-analytics).
 
 ## What's next
 
 <CardGroup cols={2}>
-  <Card title="Activity Logs" icon="history" href="/reporting/activity-logs">
-    See everything that has happened in your workspace.
-  </Card>
-
   <Card title="Your Shopify dashboard" icon="shopping-bag" href="/shopify/shopify-dashboard">
     Orders, revenue, recovered carts and automation results in one place.
+  </Card>
+
+  <Card title="Activity Logs" icon="history" href="/reporting/activity-logs">
+    See everything that has happened in your workspace.
   </Card>
 </CardGroup>

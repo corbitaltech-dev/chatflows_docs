@@ -3,7 +3,7 @@ title: "WhatsApp marketing campaigns for Shopify"
 sidebarTitle: "Campaigns"
 description: "Send a WhatsApp or Messenger campaign to all your customers or one group: a new collection, an offer or an announcement. Schedule it and track replies."
 icon: "megaphone"
-keywords: ["ChatFlows", "campaigns", "broadcast", "message campaign", "template campaign", "audience"]
+keywords: ["ChatFlows", "campaigns", "broadcast", "message campaign", "template campaign", "audience", "CSV campaign", "Excel upload", "send to a spreadsheet"]
 "og:image": "https://docs.chatflows.io/images/og/messaging/campaigns.png"
 "og:image:alt": "ChatFlows help docs: WhatsApp marketing campaigns for Shopify"
 "twitter:image": "https://docs.chatflows.io/images/og/messaging/campaigns.png"
@@ -44,7 +44,10 @@ Campaigns are built in four steps. A live preview of your message shows on the r
 </Step>
 
 <Step title="Audience">
-  Select the exact contacts who should receive the campaign.
+  Under **Audience source**, choose who receives the campaign:
+
+  - **Existing contacts** — pick from the customers already saved in ChatFlows. The rest of this step covers that choice.
+  - **Upload CSV or Excel** — send to the phone numbers in a spreadsheet instead. See [Send to a list from a spreadsheet](#send-to-a-list-from-a-spreadsheet).
 
   ![The audience step with filters for status, source, group and type, a search box, and a contact list with checkboxes and a Select all filtered option](/messaging/img/campaign/campaign-audience.png)
 
@@ -76,6 +79,62 @@ Campaigns are built in four steps. A live preview of your message shows on the r
 </Step>
 </Steps>
 
+## Send to a list from a spreadsheet
+
+If you have customer numbers in a spreadsheet, for example a list from a trade show or an export from another app, you can send a campaign straight to it. Choose **Upload CSV or Excel** in the audience step. The people in the file are not added to your customers. Only the ones who reply can be saved, and you decide how.
+
+Every column in the file can go into the message, so each person can get their own name, city or order number.
+
+### Before you upload
+
+- **The first row must hold the column names.** Each column becomes a [merge field](/messaging/merge-fields) you can use in the message.
+- **Phone numbers should include the country code**, like `+919876543210`. If yours don't, you can set a default country code after uploading.
+- **The file must be CSV or XLSX**, saved as UTF-8, and no larger than 30 MB.
+
+Click **Download sample CSV** to get a small file that shows the layout.
+
+### Upload the file
+
+<Steps>
+<Step title="Add the file">
+  Drag your file onto the upload box, or click it to browse. ChatFlows reads the file and shows its name with the number of rows and columns, plus a **Preview (first rows)** table so you can check it read correctly.
+
+  To use a different file, click the **x** next to the file name and upload again.
+</Step>
+
+<Step title="Pick the phone column">
+  In **Phone number column**, select the column that holds the numbers. If a column is called something like *Phone*, *Mobile* or *WhatsApp*, it is picked for you. Check it anyway.
+</Step>
+
+<Step title="Set a default country code (optional)">
+  If some numbers are missing their country code, type it in **Default country code**, for example `91`. ChatFlows adds it to every number that doesn't already start with `+` or with that code, and drops a leading `0` first. So `09876543210` becomes `+919876543210`.
+</Step>
+
+<Step title="Choose what happens when someone replies">
+  Turn on **Save repliers as contacts** to add anyone from the file who replies to your customers automatically. Then choose what they're saved with:
+
+  - **Contact type** — **Lead**, **Guest** or **Customer**.
+  - **Status** and **Source** — any of your [customer statuses](/core-setup/statuses) and [customer sources](/core-setup/sources). Leave them empty to use your usual defaults.
+  - **Add to groups** and **Apply labels** — click any [customer groups](/core-setup/groups) and [customer tags](/core-setup/labels) to add.
+  - **Fill contact details from these columns** — pick the columns that hold the **First name**, **Last name** and **Email**.
+
+  If the person is already one of your customers, ChatFlows keeps the details you already have and fills in only what's missing. The type, status, source, groups and tags you chose here are still applied.
+
+  If you leave this off, you can still save repliers later from the campaign's [Recipients](#recipients) page.
+</Step>
+</Steps>
+
+Below the phone column, **Merge fields available in the next step** lists the tokens your file gives you. In the content step, type `@` to add one, just like any other [merge field](/messaging/merge-fields#fields-from-an-uploaded-file).
+
+### What to know about spreadsheet campaigns
+
+A campaign sent from a file always uses an approved [template](/messaging/whatsapp-templates), so choose **Template** as the campaign type in the Basics step. The people in your file haven't messaged you, and WhatsApp only lets a business start a conversation with a template. Meta explains this in its [templates overview](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview).
+
+- **Only the file's columns can be used as merge fields.** These people aren't saved customers yet, so fields like the customer's name or their last Shopify order have nothing to fill them. Add a *First Name* column to your file instead.
+- **Rows that can't be sent show as failed.** A row with no number, a number that isn't valid, or a number already used earlier in the same file isn't sent. The campaign's Recipients list shows which rows and why. **Resend Failed** won't retry these rows, so correct the numbers in your file and send them in a new campaign.
+- **People who replied STOP are still left out.** If a number in your file belongs to a customer who has [opted out](/settings/opt-out) of marketing messages, a marketing campaign skips them.
+- **The file itself isn't kept.** Once the campaign starts sending, ChatFlows deletes the uploaded file. Each person's row stays with the campaign, so the report, **Resend Failed** and **New Campaign for Replied** still work.
+
 ## Messenger campaigns
 
 If you have a Messenger channel connected, you can pick it as the channel type in [step 1](#creating-a-campaign).
@@ -90,11 +149,11 @@ The status shows the current stage of the campaign.
 
 | Status |  It means |
 | --- | --- |
-| **Draft** | Made but not sent yet. You can still edit it, and send it when you're ready. |
-| **Queued** | Scheduled and waiting for its send time. |
+| **Draft** | Made but not sent yet. Open it to **Edit** it, or click **Launch** to send it when you're ready. |
+| **Queued** | Scheduled and waiting for its send time. You can still **Edit** it until it starts sending. |
 | **Preparing** | Getting the list of recipients ready. This lasts a moment. |
 | **Sending** | Messages are going out right now. |
-| **Paused** | Sending is on hold. Resume it to carry on. |
+| **Paused** | Sending is on hold. If you paused it, click **Resume** to carry on. If ChatFlows paused it, for example while it waits for a free sending slot or for your monthly message limit to reset, it carries on by itself and the campaign page shows why. |
 | **Completed** | Every recipient has been handled. |
 | **Failed** | The campaign could not run, often because no one was eligible to receive it. |
 | **Cancelled** | You stopped it. Anyone not yet sent to will not be sent to. |
@@ -123,6 +182,8 @@ Click **Recipients** to see everyone in the campaign. You can filter the list by
 
 Open the **Replied** tab to see all contacts who replied to your campaign. Click **New Campaign for Replied** to create a new campaign for only those contacts.
 
+For a campaign sent from a [spreadsheet](#send-to-a-list-from-a-spreadsheet), the people who replied aren't customers yet unless you turned on **Save repliers as contacts**. To save them now, click **Save Replies as Contacts**. The number next to it shows how many repliers aren't saved yet. If you set a type, status, source, groups or tags in the audience step, they're saved with those. If not, your usual defaults are used.
+
 ## Common reasons for failed messages
 
 If a message fails, open the campaign's Recipients list to see why it failed for each contact.
@@ -145,6 +206,11 @@ The table above covers the common reasons. For more details, see [Meta's error c
   <Accordion title="Can I send a WhatsApp campaign to all my Shopify customers?">
     Yes. ChatFlows can send a template campaign to any contact on your WhatsApp channel, including customers from your Shopify store, once they are in your contact list.
     In the audience step, use **Select all filtered** to pick everyone. See [Manage your Shopify customers](/contacts/managing-contacts).
+  </Accordion>
+
+  <Accordion title="Can I send a campaign to numbers that aren't in ChatFlows yet?">
+    Yes. In the audience step, choose **Upload CSV or Excel** and upload a spreadsheet of numbers. The numbers aren't added to your customers. Only people who reply can be saved.
+    See [Send to a list from a spreadsheet](#send-to-a-list-from-a-spreadsheet).
   </Accordion>
 
   <Accordion title="Do customers who replied STOP still get my WhatsApp campaign?">

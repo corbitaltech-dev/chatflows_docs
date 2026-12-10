@@ -28,7 +28,7 @@ Every flow starts with a [**Start Trigger**](#the-start-trigger). Click it to ch
 </Step>
 
 <Step title="Add flow steps">
-  Pick a category tab at the top — **Basic**, **Interactive**, **Ask**, **Advanced** or **Integrations** — then click a tile, or drag it into the builder.
+  Pick a category tab at the top — **All**, **Basic**, **Interactive**, **Ask**, **Advanced** or **Integrations** — then click a tile, or drag it into the builder.
 </Step>
 
 <Step title="Join them up">
@@ -70,15 +70,19 @@ The most common choice. The flow starts when someone messages you.
 | --- | --- |
 | **On exact match** | The customer's message must exactly match one of your keywords. For example, if your keyword is **menu**, only **menu** will trigger the flow. Messages like "send me the menu" or "show me the menu" won't.|
 | **When message contains** | The flow starts if your keyword appears anywhere in the customer's message. For example, if your keyword is **menu**, messages like **send me the menu** or **show the menu** will also trigger the flow.|
-| **First message from lead/customer** | Starts the flow when a lead or customer contacts you for the first time. After that, this trigger won't run again for the same contact. |
+| **First message from lead/customer** | Starts the flow only when this is the very first message in ChatFlows between you and this contact. If they have written to you before, or your team has already messaged them from the **Inbox**, it won't run. It never runs twice for the same contact. |
 | **No keyword matches (fallback)** | Use this as your default flow. If no other keyword triggers match, this flow runs automatically to make sure every customer receives a response. |
 
-**Keywords** — Available only when **On exact match** or **When message contains** is selected. Enter a keyword and press Enter to add it. Add multiple keywords or common variations so customers can trigger the flow using different words.
+**Keywords** — Available only when **On exact match** or **When message contains** is selected. Enter a keyword and press Enter to add it. Add multiple keywords or common variations so customers can trigger the flow using different words. Capital letters don't matter: **Menu**, **MENU** and **menu** all match.
 
 **Example.** If you choose When Message Contains and add the keywords **book**, **table**, and **reservation**, messages like **"Can I book a table for 4?"** or **"I'd like to make a reservation"** will automatically start the booking flow.
 <Tip>
 We recommend creating one **First message from lead/customer** flow to greet new **contacts** and one **No keyword matches (fallback)** flow to handle messages that don't match any keywords. This way, every customer receives a response.
 </Tip>
+
+<Note>
+**First message from lead/customer** greets each contact once, on their very first message. Returning customers, and anyone your team has already chatted with, never see it. To greet everyone who says hello, use **When message contains** with keywords such as **hi** and **hello**. When several flows could answer the same message, see [which one runs](/automation/overview#managing-your-automations).
+</Note>
 
 ### Shopify
 

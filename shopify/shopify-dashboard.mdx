@@ -1,31 +1,64 @@
 ---
 title: "Shopify sales and cart recovery dashboard"
 sidebarTitle: "Your Shopify dashboard"
-description: "See your Shopify orders, revenue, recovered carts and the WhatsApp messages your automations sent, all on one dashboard."
+description: "See today's orders, revenue, abandoned carts and COD orders next to yesterday's, what needs your attention, and how your WhatsApp messages are doing, all on one dashboard."
 icon: "chart-line"
-keywords: ["ChatFlows", "chatflows.io", "Shopify dashboard", "orders", "revenue", "cart recovery", "analytics"]
+keywords: ["ChatFlows", "chatflows.io", "Shopify dashboard", "orders", "revenue", "cart recovery", "COD orders", "needs attention", "analytics"]
 "og:image": "https://docs.chatflows.io/images/og/shopify/shopify-dashboard.png"
 "og:image:alt": "ChatFlows help docs: Shopify sales and cart recovery dashboard"
 "twitter:image": "https://docs.chatflows.io/images/og/shopify/shopify-dashboard.png"
 "twitter:image:alt": "ChatFlows help docs: Shopify sales and cart recovery dashboard"
 ---
 
-The top of your **Dashboard** shows how your Shopify store is doing.
-You can see your sales, your recovered carts, and what your WhatsApp automations sent.
+Your **Dashboard** opens on how your Shopify store is doing today.
+You see your sales, abandoned carts and cash-on-delivery (COD) orders, anything that needs a follow-up, and what your WhatsApp automations sent.
+
+## The top bar
+
+The bar at the top shows your store's address and whether it is **Connected**.
+Next to it you see when the store last sent ChatFlows an order or checkout, for example **Last store update 2 hours ago**.
+A new store shows **No orders or checkouts received yet** until its first order or checkout arrives.
+
+On the right you have:
+
+- The date range buttons.
+- **Store settings**, the gear icon, which opens your Shopify connection settings.
+- **Automations**, if your role can open them.
+- **Open Inbox**, and a refresh button that loads the newest numbers.
 
 ## Pick a date range
 
-Choose the last **7**, **14**, **30** or **90** days, or the last **year**. The default is 30 days.
+Choose **Today**, the last **7**, **14**, **30** or **90** days, or **Last year**. The dashboard opens on **Today**, which counts from midnight and shows how each number compares with yesterday.
 
-## Sales
+"Today" starts at midnight in your workspace's time zone.
+The range you pick applies to every card on the page.
 
-![The Shopify section of the Dashboard: the store with a Connected badge and a date range picker, four cards for Orders, Revenue, Average order value and Carts recovered, an Orders chart, and an Order status breakdown](/shopify/img/shopify-dashboard-sales.png)
+## Compare today with yesterday
 
-- **Orders** — how many orders were placed.
-- **Revenue** — the total value of orders that were not cancelled.
-- **Average order value** — revenue divided by the number of orders.
-- **Order status** — how many orders are Paid, Cash on delivery, Fulfilled (shipped), Delivered or Cancelled.
-  One order can be in more than one group. A cash-on-delivery order can also be Delivered, for example.
+On **Today**, the **Orders**, **Abandoned carts** and **COD orders** cards show a change next to the number, such as **▲ 12% vs yesterday**.
+Green means good news and red means bad news.
+For abandoned carts, a rise shows in red, because more abandoned carts is bad.
+If there were none yesterday, you see **New** instead of a percentage.
+
+The other ranges don't show this comparison.
+
+## Your four main numbers
+
+Each card shows one number, a small chart of how it moved over the range, and a few details underneath.
+Hover over the chart to see the figures behind it.
+Click a card to open the matching list in [Store Insights](/shopify/store-insights).
+
+- **Revenue**: the total value of orders that were not cancelled. Underneath you see the average order value (**Avg**) and how many orders were **Paid**.
+- **Orders**: how many orders were placed. Underneath you see how many were **COD**, **Shipped** and **Cancelled**.
+- **Abandoned carts**: carts where the customer reached checkout and left without ordering for an hour. Underneath you see how many were **Recovered**, the revenue they brought back, and the share recovered.
+- **COD orders**: how many cash-on-delivery orders came in. A coloured bar splits them into **Confirmed**, **Waiting**, **No reply** and **Cancelled**.
+
+On **Today**, **Recovered** counts the orders placed today that brought back a cart from the last 7 days.
+
+The COD bar follows your [COD verification](/shopify/cod-orders) automation.
+**Waiting** orders were asked to confirm and haven't answered yet.
+**Cancelled** covers orders the customer cancelled and orders you cancelled in Shopify before they answered.
+COD orders that were never asked to confirm aren't part of the bar, so its parts can add up to less than the total.
 
 <Note>
   Only orders placed **after** you connected your store are counted.
@@ -33,44 +66,99 @@ Choose the last **7**, **14**, **30** or **90** days, or the last **year**. The 
   Orders in other currencies are counted, but their value is not added.
 </Note>
 
+## Needs attention
+
+This card lists what is worth a look right now, each with a link to deal with it.
+When there is nothing to act on, it shows **All clear**.
+
+| What you see | When it shows | Link |
+|---|---|---|
+| **COD orders waiting for reply** | A COD customer was asked to confirm and hasn't answered | **Review** opens the COD orders list |
+| **Abandoned carts not reminded** | Some abandoned carts didn't get a WhatsApp reminder | **Open** opens the abandoned carts list |
+| **WhatsApp messages failed** | More than 2 in every 100 messages your store automations sent failed | **Automations** opens your automations |
+| **Orders cancelled** | More than 5 in every 100 orders in the range were cancelled | **Open** opens the orders list |
+
+A cart can go without a reminder when, for example, the customer gave no phone number, or no automation sends cart reminders.
+The [Store Insights](/shopify/store-insights) list shows which one it was.
+
+## WhatsApp messages
+
+This card shows how many WhatsApp messages your store automations sent in the range, and what share of them were delivered.
+The bar below splits them by how far each message got:
+
+- **Read**: the customer opened it.
+- **Delivered**: it reached the customer's phone but hasn't been read.
+- **Sent**: it left ChatFlows but WhatsApp hasn't confirmed delivery yet.
+- **Failed**: WhatsApp couldn't deliver it.
+
+Each message is counted once, at the furthest step it reached.
+
+The **Read** number can be lower than the real number. Some customers turn off read receipts in WhatsApp.
+
+## Orders chart and usage
+
+The **Orders** chart shows your orders for each day of the range, with cancelled orders in a separate colour.
+Switch to **Revenue** to see the value of orders instead.
+For **Last 90 days** and **Last year**, the chart shows one bar per week.
+
+Next to it, the **Usage & Limits** table shows how much you've used of each limit.
+Each row has the **Feature**, its **Usage**, a **Progress** bar and the share **Used**.
+The rows closest to their limit come first, and the bar turns amber from 75% and red from 90%.
+Features with no limit sit at the bottom and show **Unlimited**.
+Click **View all** for the full list on your [Plan and billing](/billing/plan-and-billing) page.
+
 ## Abandoned cart recovery
 
 ![The Abandoned cart recovery card with Abandoned, Sent a reminder, Recovered and Recovered revenue figures above a chart, next to the WhatsApp automations table showing runs, sent, delivered and read for the Cart abandoned and Order placed events](/shopify/img/shopify-dashboard-recovery.png)
 
-- **Abandoned** — carts where the customer reached checkout and left without paying.
-- **Recovered** — abandoned carts that later became an order.
-- **Sent a reminder** — abandoned carts that got a WhatsApp reminder.
+- **Abandoned**: carts where the customer reached checkout and left without ordering for an hour.
+- **Sent a reminder**: abandoned carts that got a WhatsApp reminder.
+- **Recovered**: abandoned carts that later became an order, and how many of those came after a reminder.
+- **Recovered revenue**: the value of those orders.
 
-A cart counts as recovered when the same checkout is paid, or the same customer orders within 7 days.
+A cart counts as recovered when the same checkout becomes an order, or the same customer orders within 7 days.
 The order must not be cancelled.
+The chart shows each cart on the day it was abandoned.
 
 A cart recovered after a reminder doesn't always mean the reminder caused the sale. The customer might have come back anyway.
 
 ## WhatsApp automations
 
-This table shows each store event, like **Cart abandoned** or **Order shipped**. For each one you see:
+This table lists each store event your automations listen to, like **Cart abandoned** or **Order shipped**. For each one you see:
 
-- **Runs** — how many times the automations started.
-- **Sent**, **Delivered** and **Read** — what happened to the messages they sent.
+- How many automations use it, and how many of their messages failed.
+- **Runs**: how many times the automations started.
+- **Sent**: how many messages they sent.
+- **Delivered** and **Read**: the share of sent messages that were delivered and read.
 
-The **Read** number can be lower than the real number. Some customers turn off read receipts in WhatsApp.
+If no automation starts from a store event yet, the table says so and offers **Create an automation**.
 
 ## No store connected yet
 
-You see a **Connect your Shopify store** card instead. See [Install from Shopify](/getting-started/install-from-shopify).
+You see a **Connect your Shopify store** card instead of the numbers. See [Install from Shopify](/getting-started/install-from-shopify).
+
+If your store was connected before and the connection stopped, the top bar shows its status, such as **Disconnected**.
+The card then reads **Reconnect your Shopify store**.
+Click **Reconnect store** to open **Settings → Integrations → Shopify**, then reconnect from there.
+
+Your **Usage & Limits** table still shows below the card.
 
 ## Where to next
 
 <CardGroup cols={2}>
+  <Card title="Store Insights" icon="chart-column" href="/shopify/store-insights">
+    See the customers behind these numbers and follow up on WhatsApp.
+  </Card>
+
   <Card title="Recover abandoned carts" icon="shopping-cart" href="/shopify/cart-recovery">
     Set up the reminders that feed these numbers.
   </Card>
 
-  <Card title="Dashboard & usage" icon="gauge" href="/reporting/dashboard-and-usage">
-    The rest of your dashboard: usage, campaigns and charts.
+  <Card title="Verify COD orders" icon="badge-check" href="/shopify/cod-orders">
+    Ask COD customers to confirm before you ship.
   </Card>
 
-  <Card title="Store Insights" icon="chart-column" href="/shopify/store-insights">
-    See the customers behind these numbers and follow up on WhatsApp.
+  <Card title="Plan and billing" icon="credit-card" href="/billing/plan-and-billing">
+    See every limit and how much you've used.
   </Card>
 </CardGroup>

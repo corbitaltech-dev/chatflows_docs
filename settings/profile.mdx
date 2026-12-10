@@ -1,8 +1,8 @@
 ---
 title: "Profile & Sessions"
-description: "Manage your name, profile photo, password, and signed-in devices."
+description: "Manage your name, photo and password, choose which Inbox alerts you get on your computer or phone, and see your signed-in devices."
 icon: "user"
-keywords: ["ChatFlows", "profile", "account", "avatar", "sessions", "revoke session", "change phone number"]
+keywords: ["ChatFlows", "profile", "account", "avatar", "sessions", "revoke session", "change phone number", "browser notifications", "push notifications", "notification sound", "add to home screen"]
 "og:image": "https://docs.chatflows.io/images/og/settings/profile.png"
 "og:image:alt": "ChatFlows help docs: Profile & Sessions"
 "twitter:image": "https://docs.chatflows.io/images/og/settings/profile.png"
@@ -11,7 +11,7 @@ keywords: ["ChatFlows", "profile", "account", "avatar", "sessions", "revoke sess
 
 Your profile settings apply only to your account and don't affect anyone else in your workspace. To open them, click your name at the bottom of the sidebar, then **My Profile**.
 
-Here you'll find **Profile** and **Password** tabs, plus **Two-Factor Authentication**, **Active Sessions**, and **Recent Activity**.
+Here you'll find **Profile** and **Password** tabs, plus **Notifications**, **Two-Factor Authentication**, **Active Sessions**, and **Recent Activity**.
 
 ## Your details
 
@@ -37,6 +37,64 @@ On the **Password** tab:
 - **Current Password** — Enter your current password. This field is hidden if you signed in with Google, since you don't have one.
 - **New Password** and **Confirm New Password** — Enter your new password in both fields. Or click **Generate strong password**, then **Use this password** to fill them for you.
 - Click **Update Password** to save.
+
+## Notifications
+
+The **Notifications** card decides when ChatFlows lets you know about activity in the [Inbox](/messaging/live-chat). It covers the bell, the sound and alerts on your computer or phone. Your choices apply to you alone. Each switch saves as soon as you flip it.
+
+{/* Screenshot suggestion: the Notifications card on My Profile, with the four event switches, Browser notifications, Notification sound and the Devices receiving notifications list. */}
+
+### Choose what you hear about
+
+Each of these is on until you turn it off:
+
+- **New message**: a customer messages a conversation that isn't assigned to anyone.
+- **Reply on my conversation**: a customer replies on a conversation assigned to you.
+- **Assigned to me**: a conversation is assigned to you or to your team inbox.
+- **Internal note**: a teammate leaves a note on your conversation.
+
+You're never notified about something you did yourself, such as a note you wrote.
+
+If a switch is greyed out and says it's turned off for the whole workspace, that alert is off for everyone in your workspace, so you can't turn it on from your profile.
+
+### Get alerts when ChatFlows is closed
+
+Turn on **Browser notifications** to get a pop-up on this computer or phone when a customer needs you, even when ChatFlows isn't open in any tab.
+
+<Steps>
+<Step title="Turn on the switch">
+  Click the **Browser notifications** switch. Your browser asks whether ChatFlows may show notifications.
+</Step>
+
+<Step title="Allow notifications">
+  Click **Allow** in your browser's prompt. You'll see **Browser notifications on** once it's working.
+</Step>
+</Steps>
+
+The setting is for one device at a time. To get alerts on your phone as well as your computer, sign in on each and turn it on there too.
+
+If you clicked **Block** in the browser prompt, or blocked notifications earlier, you'll see "Your browser blocked notifications. Allow them in your browser settings, then try again." Open your browser's site settings for ChatFlows, change **Notifications** to **Allow**, then flip the switch again. If the switch can't be turned on at all and the card says "This browser does not support push notifications.", try a different browser.
+
+{/* Screenshot suggestion: the "Could not enable notifications" message shown after the browser blocks notifications. */}
+
+### Notification sound
+
+**Notification sound** plays a short sound when a new chat notification arrives. Turn it off if you'd rather keep things quiet. The bell icon still shows the alert.
+
+### Install ChatFlows as an app
+
+You can add ChatFlows to your home screen or desktop, where it opens in its own window like any other app.
+
+- **On a computer or Android phone**: when your browser supports it, the card shows **Install the app**. Click **Install** and confirm.
+- **On iPhone or iPad**: browser notifications only work once ChatFlows is on your home screen. Open ChatFlows in Safari, tap **Share**, then **Add to Home Screen**. Open ChatFlows from the new home-screen icon and turn on **Browser notifications** there.
+
+### Devices receiving notifications
+
+Every device where you've turned on browser notifications is listed under **Devices receiving notifications**, with the browser and system (for example, "Chrome on Windows") and when it was last used.
+
+To stop alerts on a device, such as an old laptop or a phone you've handed on, click the bin icon (**Remove this device**) next to it. To stop them on the device you're using right now, turn off **Browser notifications** instead.
+
+A device that keeps failing to receive notifications, for example because you cleared the browser's data, is removed from the list on its own. Turn **Browser notifications** on again on that device to bring it back.
 
 ## Two-factor authentication
 

@@ -15,7 +15,7 @@ In **Settings → Customers**, you decide the default type, status, source, labe
 
 ## Global Defaults
 
-These apply to every new contact, whichever channel they come from.
+These apply to every new contact, whichever channel they come from, unless that channel has [its own defaults](#different-defaults-for-one-number).
 
 - **Type** — what a new contact is called: **Guest**, **Lead** or **Customer**. See [Managing Contacts](/contacts/managing-contacts).
 - **Status** — the [status](/core-setup/statuses) a new contact starts in, like *New*.
@@ -34,6 +34,24 @@ Status, Source and Assign To are required. You cannot save until each one is fil
 - **Round Robin** — New contacts are assigned to team members one by one.
 - **Online Team Member** — Assigns the contact to a team member who is currently online. If no one is online, it assigns the contact to any team member.
 - **Custom Team Member** — Assigns every new contact to the selected team member. Choose the team member from the list.
+
+## Different defaults for one number
+
+You can give a single WhatsApp number or Messenger page its own defaults. This helps when, say, one number is for sales and another for support, and you want new contacts from each to start with a different status or go to a different person.
+
+<Steps>
+  <Step title="Open the channel's menu">
+    Go to **WhatsApp Setup** in the main menu. On the row for the number or page, open the actions menu and click **Contact defaults**.
+  </Step>
+  <Step title="Turn on Override global defaults">
+    Switch on **Override global defaults**. While it's off, the channel uses the Global Defaults above.
+  </Step>
+  <Step title="Choose the values and save">
+    Set **Lifecycle** (the same Guest, Lead or Customer choice as **Type** above), **Status**, **Source**, **Assignment Strategy**, **Labels** and **Groups**. If you pick **Custom Team Member**, choose the person under **Team Member**. Then click **Save**.
+  </Step>
+</Steps>
+
+These channel defaults apply to contacts created when someone messages that number or page for the first time. Turn the switch off again to go back to the Global Defaults.
 
 ## Where these defaults are used
 
