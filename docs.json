@@ -135,6 +135,7 @@
             "group": "WhatsApp Setup",
             "pages": [
               "core-setup/channels/whatsapp",
+              "core-setup/channels/after-connecting",
               "core-setup/channels/messenger"
             ]
           },
