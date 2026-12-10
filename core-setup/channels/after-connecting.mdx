@@ -3,117 +3,88 @@ title: "Finish setting up your WhatsApp number"
 sidebarTitle: "Finish WhatsApp setup"
 description: "Your number is connected. Add a payment method in Meta and get your first template approved, and your cart reminders, order updates and campaigns can start sending."
 icon: "list-checks"
-keywords: ["ChatFlows", "chatflows.io", "WhatsApp setup checklist", "payment method", "WhatsApp Manager", "business verification", "WABA Health", "first template", "Meta billing", "no markup"]
+keywords: ["ChatFlows", "chatflows.io", "WhatsApp setup checklist", "payment method", "WhatsApp Manager", "business verification", "WABA Health", "first template", "test message", "Meta billing", "no markup"]
 "og:image": "https://docs.chatflows.io/images/og/core-setup/channels/after-connecting.png"
 "og:image:alt": "ChatFlows help docs: Finish setting up your WhatsApp number"
 "twitter:image": "https://docs.chatflows.io/images/og/core-setup/channels/after-connecting.png"
 "twitter:image:alt": "ChatFlows help docs: Finish setting up your WhatsApp number"
 ---
 
-Your number shows **Active** on the **WhatsApp Setup** page. Before it can send cart reminders, order updates and campaigns, a few things need setting up, some in Meta's own settings and the rest in ChatFlows.
+Your number is connected. Do these three things, and it can send cart reminders, order updates and campaigns:
 
-The first two steps are required. Do them in order, then the recommended ones.
+1. [Add a payment method in Meta](#1-add-a-payment-method-in-meta)
+2. [Get a template approved](#2-get-a-template-approved)
+3. [Send yourself a test](#3-send-yourself-a-test)
 
-## What's required and what's recommended
-
-| Step | Where you do it | Needed? |
-| --- | --- | --- |
-| 1. Add a payment method | Meta | **Required** to send template messages |
-| 2. Get your first template approved | ChatFlows | **Required** to start a chat or send automations |
-| 3. Send a test message | ChatFlows | Recommended |
-| 4. Verify your business | Meta | Recommended, for higher daily limits |
-| 5. Fill in your business profile | ChatFlows | Recommended |
+Two more steps can wait until you have time: [verify your business and fill in your profile](#when-you-have-time).
 
 ## 1. Add a payment method in Meta
 
-Every message you send first, like a cart reminder, an order update or a campaign, goes out as a **template**. A template is a message format Meta approves before you use it. Meta charges for template messages, so **without a payment method on your WhatsApp Business account, they don't send.**
-
-Meta charges the card or other payment method you add in Meta for the messages you send. ChatFlows has no part in this payment: it isn't added to your ChatFlows plan or your Shopify bill, and we never see your card. ChatFlows also adds **0% markup**, so you pay Meta's own rate for each message and nothing on top.
-
-To see the rates and what's free, read [WhatsApp costs](/billing/whatsapp-costs).
+Meta charges for template messages, the messages you send first, like cart reminders and campaigns. Without a payment method, they don't send.
 
 <Steps>
-<Step title="Check whether a payment method is missing">
-  Go to **WhatsApp Setup** in the main menu and open your number. Look at the **WABA Health** card.
-
-  If it shows **Payment method required**, Meta has no payment method for this account yet.
-</Step>
-
 <Step title="Open Meta's billing settings">
-  Click **Fix in Meta Business Manager** on that card. It opens the billing settings for your business on Meta.
-
-  You can also get there yourself: log in to Meta Business Manager with the Facebook account that manages your business, and open its billing and payment settings.
+  Log in to Meta Business Manager with the Facebook account that manages your business, and open its billing and payment settings.
 </Step>
 
-<Step title="Add your payment method">
-  Add a card or another payment method that Meta offers in your country, and save it.
-
-  Make sure it's added for the WhatsApp Business account your number belongs to. If your business has more than one, pick the one you connected to ChatFlows.
-</Step>
-
-<Step title="Check the health card again">
-  Come back to your number in ChatFlows. Once Meta has the payment method, the **WABA Health** card stops showing **Payment method required**.
+<Step title="Add a card">
+  Add a card, or another payment method Meta offers in your country, to the WhatsApp Business account your number is on. Not to an ad account.
 </Step>
 </Steps>
 
-<Note>
-  This is a WhatsApp rule, not a ChatFlows one. Meta explains what it charges for and how it bills on its [pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing).
-</Note>
-
-## 2. Get your first template approved
-
-Your automations and campaigns can only send templates that Meta has approved, and so can you when you start a chat with a customer.
-
-- **Already have templates in Meta?** Go to **Message Templates** and click **Sync Templates** to bring them into ChatFlows.
-- **Starting fresh?** Create one in **Message Templates** and submit it. Use our [template examples](/messaging/template-examples) as a starting point.
-
-Wait for the template to show **APPROVED** before you use it. See [WhatsApp templates](/messaging/whatsapp-templates) for the details.
-
-## 3. Send a test message
-
-Before you switch on automations, send one message to your own phone.
-
-Go to **WhatsApp Setup** and click **Test** on your number. Pick an approved template, enter your own phone number, and send it.
-
-If it doesn't arrive, check steps 1 and 2 first. The usual cause is a missing payment method or a template that isn't approved yet.
-
-## 4. Verify your business
-
-You don't need business verification to send messages. Without it, though, Meta keeps your number on a lower daily limit, which caps how many customers you can message first each day.
-
-If the **WABA Health** card shows **Business not verified**, click **Fix in Meta Business Manager** and complete verification in Meta's business settings. Meta asks for documents that prove your business is real, like a business registration or a utility bill.
+Meta charges that card directly. It's not on your ChatFlows plan or your Shopify bill, and ChatFlows adds **0% markup**. See [WhatsApp costs](/billing/whatsapp-costs) for the rates.
 
 <Note>
-  This is a WhatsApp rule, not a ChatFlows one. Meta explains how daily limits work and how they grow under [messaging limits](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits).
+  Coming from another WhatsApp app? Some apps bill you for messages themselves and tell you not to add a card in Meta. With ChatFlows, the card does go in Meta.
 </Note>
 
-## 5. Fill in your business profile
+## 2. Get a template approved
 
-Customers see your profile when they tap your name in WhatsApp, and it's how they check the message comes from your store.
+A **template** is a message format that Meta checks before you can send it.
 
-Open your number in **WhatsApp Setup** and click **Edit profile**. Add your profile photo, a short description, your address, your email and your website.
+When you connect, ChatFlows submits a starter template called `welcome_message` for you. Go to **Message Templates** and wait until it shows **APPROVED**.
+
+To write your own, click **Add Template**, or copy one of the [template examples](/messaging/template-examples). Already have templates in Meta? Click **Sync Templates**.
+
+## 3. Send yourself a test
+
+Go to **WhatsApp Setup**, open your number, and click **Test** at the top. Pick a **Template**, enter your own number under **Recipient Phone Number**, and click **Send Message**.
+
+When the message arrives on your phone, your number works.
+
+The list only shows approved templates without blanks. If it says **No approved text templates**, wait for step 2.
 
 <Check>
-  Payment method added, one template **APPROVED**, and a test message received. Your number is ready to send.
+  Payment method added, a template **APPROVED**, test received. You're ready to switch on [cart reminders](/shopify/cart-recovery) and [order updates](/shopify/order-updates).
 </Check>
+
+## When you have time
+
+<AccordionGroup>
+  <Accordion title="Verify your business" icon="badge-check">
+    You can send messages without it, but Meta keeps unverified businesses on a lower daily limit for messages you send first. Open your number and check **Business Verification** on the **Account Info** card. To verify, follow Meta's steps in your business settings.
+
+    Meta explains how daily limits grow under [messaging limits](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits).
+  </Accordion>
+
+  <Accordion title="Fill in your business profile" icon="store">
+    Customers see your profile when they tap your name in WhatsApp. Open your number and click the pencil icon (**Edit profile**) to add a photo, a description, your address, your email and your website.
+  </Accordion>
+</AccordionGroup>
 
 ## Common questions
 
 <AccordionGroup>
   <Accordion title="Why do I pay Meta and ChatFlows separately?">
-    They're paying for different things. Your ChatFlows plan pays for the app, and Shopify bills it. Meta charges for the WhatsApp messages themselves, directly to the payment method on your WhatsApp Business account. ChatFlows doesn't handle that payment and adds no markup to it.
+    Your ChatFlows plan pays for the app, and Shopify bills it. Meta charges for the WhatsApp messages, directly to your card in Meta. ChatFlows doesn't touch that payment. Meta's [pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) has the details.
   </Accordion>
 
   <Accordion title="Can I reply to customers before I add a payment method?">
-    Meta lets you reply to a customer who messages you first, within the free replies it gives each month. Template messages, like cart reminders, order updates and campaigns, need a payment method. See [WhatsApp costs](/billing/whatsapp-costs).
+    Yes, to customers who message you first, up to Meta's free replies each month. See [WhatsApp costs](/billing/whatsapp-costs).
   </Accordion>
 
-  <Accordion title="I added a payment method, but the card still says Payment method required">
-    Check that you added it to the same WhatsApp Business account your number belongs to. Then reopen your number in ChatFlows to load the latest status from Meta.
-  </Accordion>
-
-  <Accordion title="The WABA Health card shows LIMITED or Messaging limited">
-    Meta has restricted what this account can send. Click **Fix in Meta Business Manager** and check the account's status in Meta's WhatsApp Manager, which explains the reason.
+  <Accordion title="I added a card, but my messages still don't send">
+    Check that you added it to the same WhatsApp Business account your number is on. Then open your number in ChatFlows and click **Refresh** to load the latest status from Meta.
   </Accordion>
 </AccordionGroup>
 
@@ -125,14 +96,6 @@ Open your number in **WhatsApp Setup** and click **Edit profile**. Add your prof
   </Card>
 
   <Card title="Recover abandoned carts" icon="zap" href="/shopify/cart-recovery">
-    Send reminders to customers who left without paying.
-  </Card>
-
-  <Card title="Send order updates" icon="send" href="/shopify/order-updates">
-    Tell customers when their order is placed, shipped and delivered.
-  </Card>
-
-  <Card title="WhatsApp costs" icon="receipt" href="/billing/whatsapp-costs">
-    What Meta charges, what's free, and an example bill.
+    Remind customers who left without paying.
   </Card>
 </CardGroup>
